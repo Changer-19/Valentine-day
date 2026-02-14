@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Rushika ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #ffd1dc, #ff9eb5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- SCENE 1: THE GIFT BOX --- */
+        .gift-container {
+            position: absolute;
+            cursor: pointer;
+            transition: opacity 1s;
+            z-index: 10;
+            text-align: center;
+        }
+        
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: #d32f2f;
+            border-radius: 10px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .gift-lid {
+            width: 170px;
+            height: 40px;
+            background: #ffeb3b;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+            transform-origin: top left;
+        }
+
+        .heart-on-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .items {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+
+        .items span {
+            font-size: 50px;
+            margin: -5px;
+            display: block;
+        }
+
+        .box-text {
+            color: white;
+            margin-top: 20px;
+            opacity: 0;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            transition: opacity 1s;
+        }
+
+        /* --- TRANSITION: PLANES --- */
+        .planes-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 15;
+        }
+
+        .plane {
+            position: absolute;
+            font-size: 40px;
+            right: -300px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .banner {
+            background: #ff4081;
+            color: white;
+            padding: 8px 20px;
+            font-size: 16px;
+            margin-right: 15px;
+            border-radius: 4px;
+            font-family: 'Pacifico', cursive;
+            position: relative;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* Triangle for banner tail */
+        .banner::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            border-left: 10px solid #ff4081;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            transform: translateY(-50%);
+        }
+
+        @keyframes flyAcross {
+            0% { right: -400px; }
+            100% { right: 120vw; }
+        }
+
+        /* --- SCENE 2: ENVELOPE --- */
+        .envelope-wrapper {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none; 
+            transition: opacity 1s;
+            cursor: pointer;
+            z-index: 20;
+            transform: scale(0.8); /* Start slightly smaller */
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #fdf5e6;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #fae1dd;
+            transform-origin: top;
+            transition: transform 0.6s, z-index 0.2s;
+            z-index: 5;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #fff0f5;
+            border-right: 150px solid #fff0f5;
+            border-bottom: 110px solid #ffe4e1;
+            z-index: 4;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: -60px; /* Adjusted to sit on flap */
+            left: -15px;
+            font-size: 30px;
+            color: #d32f2f;
+            cursor: pointer;
+        }
+
+        /* --- FINAL CARD --- */
+        .card {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 400px; /* Taller for photo */
+            background: linear-gradient(to bottom, #fffaf0, #fff0f5);
+            border-radius: 10px;
+            z-index: 3;
+            transition: transform 0.8s, bottom 0.8s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin: 10px 0;
+            background-color: #eee;
+            position: relative;
+        }
+        
+        /* THIS HANDLES YOUR PIC.JPG */
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image fills circle without stretching */
+        }
+
+        .card h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 22px;
+            color: #d32f2f;
+            margin: 5px 0;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #ff4081;
+            margin: 5px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+            margin: 3px 0;
+            line-height: 1.4;
+        }
+        
+        .sticker {
+            position: absolute;
+            font-size: 24px;
+        }
+        .s1 { top: 50px; left: 15px; transform: rotate(-15deg); }
+        .s2 { bottom: 20px; right: 20px; transform: rotate(15deg); }
+
+        /* Confetti */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #d32f2f;
+            font-size: 14px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="gift-container" id="giftBox" onclick="openGift()">
+            <div class="gift-box">
+                <div class="heart-on-box">❤️</div>
+                <div class="gift-lid" id="lid"></div>
+                <div class="items" id="items">
+                    <span>💐</span>
+                    <span>🍫</span>
+                </div>
+            </div>
+            <div class="box-text" id="boxText">this for you &lt;3</div>
+            <div class="click-hint">Click the box!</div>
+        </div>
+
+        <div class="planes-container" id="planes"></div>
+
+        <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="envelope-flap" id="flap">
+                    <div class="heart-seal">❤</div>
+                </div>
+                <div class="envelope-pocket"></div>
+                
+                <div class="card" id="letter">
+                    <h1>Happy Valentine's Day!</h1>
+                    
+                    <div class="photo-frame">
+                        <img src="pic.jpg" alt="Rushika" onerror="this.src='https://via.placeholder.com/150?text=Image+Not+Found'">
+                    </div>
+
+                    <h2>Rushika</h2>
+                    <p>i love you in every universe 🌍</p>
+                    <p>my favorit person</p>
+
+                    <div class="sticker s1">✨</div>
+                    <div class="sticker s2">💌</div>
+                </div>
+            </div>
+            <div class="click-hint" style="color: #555;">Click to open!</div>
+        </div>
+
+    </div>
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        const giftBox = document.getElementById('giftBox');
+        const lid = document.getElementById('lid');
+        const items = document.getElementById('items');
+        const boxText = document.getElementById('boxText');
+        const planesContainer = document.getElementById('planes');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const flap = document.getElementById('flap');
+        const letter = document.getElementById('letter');
+
+        let step = 0;
+
+        function openGift() {
+            if (step !== 0) return;
+            step = 1;
+
+            // Open Box Animation
+            lid.style.transform = "rotate(-110deg) translateY(-10px)";
+            
+            setTimeout(() => {
+                items.style.transform = "translateX(-50%) scale(1) translateY(-60px)";
+                items.style.opacity = "1";
+                boxText.style.opacity = "1";
+            }, 300);
+
+            // Wait 3 seconds then start planes
+            setTimeout(() => {
+                giftBox.style.opacity = '0'; 
+                setTimeout(() => giftBox.style.display = 'none', 1000);
+                triggerPlanes();
+            }, 3000);
+        }
+
+        function triggerPlanes() {
+            const msgs = [
+                "Happy Valentine's Day!", 
+                "I Love You", 
+                "Rushika ❤️"
+            ];
+            
+            // Create 3 planes with delays
+            msgs.forEach((msg, i) => {
+                let p = document.createElement('div');
+                p.className = 'plane';
+                p.innerHTML = `<div class="banner">${msg}</div>✈️`;
+                p.style.top = (15 + (i * 25)) + '%'; // Spread vertically
+                p.style.animation = `flyAcross 5s linear forwards`;
+                p.style.animationDelay = (i * 1.2) + 's';
+                planesContainer.appendChild(p);
+            });
+
+            // Reveal Envelope after planes
+            setTimeout(() => {
+                envelopeWrapper.style.pointerEvents = 'auto';
+                envelopeWrapper.style.opacity = '1';
+                step = 2; 
+            }, 6000);
+        }
+
+        function openEnvelope() {
+            if (step !== 2) return;
+            step = 3;
+
+            // Open Flap
+            flap.style.transform = "rotateX(180deg)";
+            flap.style.zIndex = 2; 
+
+            // Pull Card Out
+            setTimeout(() => {
+                letter.style.transform = "translateX(-50%) translateY(-150px) scale(1.1)";
+                letter.style.bottom = "80px";
+                letter.style.zIndex = 10;
+                
+                startConfetti();
+            }, 500);
+        }
+
+        /* --- CONFETTI EFFECT --- */
+        const canvas = document.getElementById("confetti");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        function startConfetti() {
+            for(let i=0; i<150; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 0.5) * 15 - 5,
+                    color: `hsl(${Math.random()*360}, 100%, 70%)`,
+                    size: Math.random() * 8 + 2
+                });
+            }
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.3; // Gravity
+                p.vx *= 0.96; // Air resistance
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                if(p.y > window.innerHeight) particles.splice(index, 1);
+            });
+            if(particles.length > 0) requestAnimationFrame(updateConfetti);
+        }
+        
+        // Handle window resize for canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
